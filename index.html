@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italy Summer 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C2714F;
+    --gold: #D4A843;
+    --cream: #F5EFE0;
+    --stone: #8B7355;
+    --deep: #1C1612;
+    --sage: #7A8C6E;
+    --sky: #5B8FA8;
+    --rust: #A0522D;
+    --sand: #E8D5B0;
+    --white: #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === HERO === */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(194,113,79,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(91,143,168,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(212,168,67,0.08) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(194,113,79,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(194,113,79,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  .arch-left, .arch-right {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 120px;
+    z-index: 0;
+  }
+  .arch-left { left: 0; background: linear-gradient(90deg, rgba(194,113,79,0.08), transparent); border-right: 1px solid rgba(194,113,79,0.15); }
+  .arch-right { right: 0; background: linear-gradient(-90deg, rgba(194,113,79,0.08), transparent); border-left: 1px solid rgba(194,113,79,0.15); }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    animation: fadeUp 1s 0.2s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title span {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sand);
+    margin-top: 1.2rem;
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s 0.4s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-dates {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2.5rem;
+    animation: fadeUp 1s 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-date-item {
+    text-align: center;
+  }
+  .hero-date-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .hero-date-item .label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 0.3rem;
+    display: block;
+  }
+  .hero-divider {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--terracotta), transparent);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone);
+    animation: fadeUp 1s 1s ease forwards, bobble 2s 2s ease-in-out infinite;
+    opacity: 0;
+    z-index: 1;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--stone), transparent);
+  }
+
+  /* === NAV === */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(28,22,18,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(194,113,79,0.2);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-city {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--stone);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 1.1rem 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+    position: relative;
+    white-space: nowrap;
+  }
+  .nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; right: 50%;
+    height: 2px;
+    background: var(--terracotta);
+    transition: left 0.3s, right 0.3s;
+  }
+  .nav-btn:hover, .nav-btn.active { color: var(--cream); }
+  .nav-btn.active::after { left: 1.5rem; right: 1.5rem; }
+
+  .nav-sep {
+    color: rgba(194,113,79,0.3);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  /* === MAIN CONTENT === */
+  .main { max-width: 1200px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+  /* === SECTION HEADER === */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    padding: 5rem 0 2rem;
+    border-bottom: 1px solid rgba(194,113,79,0.15);
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(194,113,79,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .section-info {}
+  .section-city {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+  .section-city em { color: var(--terracotta); font-style: italic; }
+  .section-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(212,168,67,0.08);
+    border: 1px solid rgba(212,168,67,0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+  }
+
+  /* === DAY CARDS === */
+  .days-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .day-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(194,113,79,0.1);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .day-card:hover {
+    background: rgba(255,255,255,0.04);
+    border-left-color: var(--gold);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(194,113,79,0.4);
+    line-height: 1;
+    width: 3rem;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .day-title-block { flex: 1; }
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+  }
+  .day-date {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 0.2rem;
+  }
+
+  .day-badge {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .badge-full { background: rgba(122,140,110,0.15); color: var(--sage); border: 1px solid rgba(122,140,110,0.3); }
+  .badge-half { background: rgba(91,143,168,0.12); color: var(--sky); border: 1px solid rgba(91,143,168,0.25); }
+  .badge-travel { background: rgba(212,168,67,0.1); color: var(--gold); border: 1px solid rgba(212,168,67,0.25); }
+  .badge-beach { background: rgba(91,143,168,0.15); color: #8FC4D9; border: 1px solid rgba(91,143,168,0.3); }
+
+  .day-chevron {
+    color: var(--stone);
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .day-card.open .day-chevron { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem 5.5rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .day-card.open .day-body { display: block; }
+
+  /* === ACTIVITY ITEMS === */
+  .activity-list { list-style: none; margin-top: 1rem; }
+
+  .activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .activity-item:last-child { border-bottom: none; }
+
+  .activity-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--terracotta);
+    min-width: 3.5rem;
+    flex-shrink: 0;
+    padding-top: 0.1rem;
+  }
+
+  .activity-content { flex: 1; }
+  .activity-name {
+    font-size: 0.85rem;
+    color: var(--cream);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .activity-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--stone);
+    margin-top: 0.2rem;
+  }
+
+  .activity-tags { display: flex; gap: 0.4rem; margin-top: 0.4rem; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.04);
+    color: var(--stone);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .tag.must { background: rgba(194,113,79,0.1); color: var(--terracotta); border-color: rgba(194,113,79,0.25); }
+  .tag.tip { background: rgba(212,168,67,0.08); color: var(--gold); border-color: rgba(212,168,67,0.2); }
+  .tag.sweet { background: rgba(122,140,110,0.1); color: var(--sage); border-color: rgba(122,140,110,0.2); }
+
+  /* === OPTIONS PANEL === */
+  .options-section {
+    margin-top: 1.2rem;
+    background: rgba(212,168,67,0.04);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 2px;
+    padding: 1rem 1.2rem;
+  }
+  .options-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .options-title::before {
+    content: '⚖';
+    font-size: 0.8rem;
+  }
+
+  .option-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    padding: 0.5rem 0.4rem;
+  }
+  .option-toggle:hover { background: rgba(255,255,255,0.03); }
+
+  .option-toggle input[type="checkbox"] { display: none; }
+  .checkbox-custom {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 0.7rem;
+    color: transparent;
+  }
+  .option-toggle input:checked + .checkbox-custom {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: white;
+  }
+
+  .option-text { flex: 1; }
+  .option-name { font-size: 0.82rem; color: var(--cream); font-weight: 400; }
+  .option-desc { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.82rem; color: var(--stone); }
+
+  /* === JOURNEY MAP === */
+  .journey-section {
+    margin: 5rem 0;
+    padding: 4rem;
+    background: rgba(255,255,255,0.015);
+    border: 1px solid rgba(194,113,79,0.12);
+    border-radius: 2px;
+  }
+
+  .journey-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .journey-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 3rem;
+  }
+
+  .journey-track {
+    position: relative;
+    padding: 1rem 0;
+  }
+
+  .journey-line {
+    position: absolute;
+    top: 50%;
+    left: 60px;
+    right: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--sky), var(--sage), var(--terracotta));
+    transform: translateY(-50%);
+  }
+
+  .journey-stops {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .journey-stop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: default;
+  }
+
+  .stop-node {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    background: var(--deep);
+    transition: transform 0.3s;
+  }
+  .stop-node:hover { transform: scale(1.1); }
+  .stop-florence { border-color: var(--terracotta); }
+  .stop-venice { border-color: var(--sky); }
+  .stop-cinque { border-color: var(--sage); }
+  .stop-home { border-color: var(--stone); }
+
+  .stop-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    text-align: center;
+  }
+  .stop-nights {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  /* === DISTANCES TABLE === */
+  .distances {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .distance-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 1rem 1.2rem;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .distance-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .distance-info {}
+  .distance-route { font-size: 0.78rem; color: var(--cream); font-weight: 400; }
+  .distance-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-top: 0.1rem;
+  }
+
+  /* === PACKING / NOTES === */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 5rem;
+  }
+
+  @media (max-width: 700px) {
+    .notes-grid { grid-template-columns: 1fr; }
+    .journey-stop .stop-label { font-size: 0.8rem; }
+    .journey-line { left: 20px; right: 20px; }
+    .stop-node { width: 36px; height: 36px; font-size: 0.9rem; }
+    .day-body { padding-left: 1.5rem; }
+    .section-header { flex-direction: column; gap: 0.5rem; }
+    .section-num { font-size: 3rem; }
+    .journey-section { padding: 2rem 1.5rem; }
+  }
+
+  .note-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+    border-radius: 2px;
+  }
+  .note-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .note-list { list-style: none; }
+  .note-list li {
+    font-size: 0.82rem;
+    color: var(--sand);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .note-list li::before { content: '—'; color: var(--terracotta); flex-shrink: 0; }
+  .note-list li:last-child { border-bottom: none; }
+
+  /* === LINKS === */
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--sky);
+    text-decoration: none;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(91,143,168,0.25);
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+    margin-top: 0.5rem;
+  }
+  .resource-link:hover { background: rgba(91,143,168,0.1); color: #8FC4D9; }
+
+  /* === FLIGHTS === */
+  .flights-bar {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .flight-card {
+    flex: 1;
+    min-width: 220px;
+    background: rgba(212,168,67,0.05);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 2px;
+    padding: 1.2rem 1.5rem;
+  }
+  .flight-dir {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .flight-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+  .flight-detail { font-size: 0.75rem; color: var(--stone); margin-top: 0.3rem; }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bobble {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--stone);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  /* === CHECKED SUMMARY === */
+  .summary-bar {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: rgba(28,22,18,0.95);
+    border: 1px solid rgba(194,113,79,0.3);
+    border-radius: 4px;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.7rem;
+    color: var(--cream);
+    backdrop-filter: blur(20px);
+    z-index: 200;
+    transition: opacity 0.3s;
+    max-width: 240px;
+  }
+  .summary-bar .summary-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--terracotta);
+    display: block;
+    line-height: 1;
+  }
+  .summary-bar .summary-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 0.2rem;
+    display: block;
+  }
+  .summary-items { margin-top: 0.6rem; list-style: none; }
+  .summary-items li { font-size: 0.68rem; color: var(--sand); padding: 0.15rem 0; }
+  .summary-items li::before { content: '✓ '; color: var(--terracotta); }
+  .summary-bar.hidden { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="arch-left"></div>
+  <div class="arch-right"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Summer Vacation 2026</p>
+    <h1 class="hero-title"><span>Italia</span></h1>
+    <p class="hero-subtitle">9 nights · 3 cities · una avventura indimenticabile</p>
+    <div class="hero-dates">
+      <div class="hero-date-item">
+        <span class="num">July 17</span>
+        <span class="label">Depart</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-date-item">
+        <span class="num">9</span>
+        <span class="label">Nights</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-date-item">
+        <span class="num">3</span>
+        <span class="label">Cities</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-date-item">
+        <span class="num">July 27</span>
+        <span class="label">Return</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <div class="nav-city">
+      <button class="nav-btn active" onclick="scrollTo('florence')">Florence</button>
+    </div>
+    <span class="nav-sep">›</span>
+    <div class="nav-city">
+      <button class="nav-btn" onclick="scrollTo('venice')">Venice</button>
+    </div>
+    <span class="nav-sep">›</span>
+    <div class="nav-city">
+      <button class="nav-btn" onclick="scrollTo('cinque')">Monterosso</button>
+    </div>
+    <span class="nav-sep">›</span>
+    <button class="nav-btn" onclick="scrollTo('logistics')">Logistics</button>
+    <button class="nav-btn" onclick="scrollTo('notes')">Notes</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- JOURNEY MAP -->
+  <section class="journey-section" id="logistics">
+    <h2 class="journey-title">The Journey</h2>
+    <p class="journey-sub">Florence → Venice → Monterosso del Mare → Florence</p>
+
+    <div class="flights-bar">
+      <div class="flight-card">
+        <div class="flight-dir">✈ Outbound · July 17</div>
+        <div class="flight-time">5:20 AM</div>
+        <div class="flight-detail">Depart → Munich stopover → Florence</div>
+        <div class="flight-detail">Arrive Florence: 11:50 AM, July 18</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-dir">✈ Return · July 27</div>
+        <div class="flight-time">1:20 PM</div>
+        <div class="flight-detail">Florence → Munich stopover → Home</div>
+      </div>
+    </div>
+
+    <div class="journey-track">
+      <div class="journey-line"></div>
+      <div class="journey-stops">
+        <div class="journey-stop">
+          <div class="stop-node stop-florence">🏛</div>
+          <div class="stop-label">Florence</div>
+          <div class="stop-nights">3 nights</div>
+        </div>
+        <div class="journey-stop">
+          <div class="stop-node stop-venice">🚤</div>
+          <div class="stop-label">Venice</div>
+          <div class="stop-nights">2 nights</div>
+        </div>
+        <div class="journey-stop">
+          <div class="stop-node stop-cinque">🌊</div>
+          <div class="stop-label">Monterosso</div>
+          <div class="stop-nights">4 nights</div>
+        </div>
+        <div class="journey-stop">
+          <div class="stop-node stop-florence">🏛</div>
+          <div class="stop-label">Florence</div>
+          <div class="stop-nights">fly home</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="distances">
+      <div class="distance-card">
+        <div class="distance-icon">🚄</div>
+        <div class="distance-info">
+          <div class="distance-route">Florence → Venice</div>
+          <div class="distance-time">~2 hrs high-speed train</div>
+        </div>
+      </div>
+      <div class="distance-card">
+        <div class="distance-icon">🚄</div>
+        <div class="distance-info">
+          <div class="distance-route">Venice → Monterosso</div>
+          <div class="distance-time">Train via La Spezia</div>
+        </div>
+      </div>
+      <div class="distance-card">
+        <div class="distance-icon">🚄</div>
+        <div class="distance-info">
+          <div class="distance-route">Monterosso → Florence</div>
+          <div class="distance-time">~2 hrs · Train @ 3:42 → arr. 6:01</div>
+        </div>
+      </div>
+      <div class="distance-card">
+        <div class="distance-icon">🚤</div>
+        <div class="distance-info">
+          <div class="distance-route">Monterosso → Portofino</div>
+          <div class="distance-time">~35 min by boat/train</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== FLORENCE ============================== -->
+  <section id="florence">
+    <div class="section-header">
+      <div class="section-num">I</div>
+      <div class="section-info">
+        <div class="section-city"><em>Firenze</em> · Florence</div>
+        <div class="section-meta">
+          <span class="meta-pill">July 18 – 20</span>
+          <span class="meta-pill">3 Nights</span>
+          <span class="meta-pill">Arrive 11:50 AM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="days-grid">
+
+      <!-- Day 1 -->
+      <div class="day-card" id="day1">
+        <div class="day-header" onclick="toggleDay('day1')">
+          <div class="day-num">1</div>
+          <div class="day-title-block">
+            <div class="day-title">Arrival in Florence</div>
+            <div class="day-date">Saturday, July 18</div>
+          </div>
+          <span class="day-badge badge-half">Afternoon</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-time">11:50</span>
+              <div class="activity-content">
+                <div class="activity-name">Arrive Florence Airport</div>
+                <div class="activity-note">Welcome to Tuscany — take a breath</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">1:00</span>
+              <div class="activity-content">
+                <div class="activity-name">Check into Hotel</div>
+                <div class="activity-tags"><span class="tag">book in advance</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">3:00</span>
+              <div class="activity-content">
+                <div class="activity-name">Piazza del Duomo · Cattedrale di Santa Maria del Fiore</div>
+                <div class="activity-note">Brunelleschi's dome, still the most stunning in the world</div>
+                <div class="activity-tags"><span class="tag must">must-see</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">~4:00</span>
+              <div class="activity-content">
+                <div class="activity-name">Galleria dell'Accademia — The David</div>
+                <div class="activity-note">5–10 min walk from Il Duomo. Closed Mondays — we arrive Saturday ✓</div>
+                <div class="activity-tags"><span class="tag must">must-see</span><span class="tag tip">book tickets ahead</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">~5:30</span>
+              <div class="activity-content">
+                <div class="activity-name">Ponte Vecchio</div>
+                <div class="activity-note">10-min walk from the Accademia — where Ale bought Sophia's ring 💍</div>
+                <div class="activity-tags"><span class="tag sweet">sentimental stop</span></div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="options-section">
+            <div class="options-title">Evening Options — Check what appeals</div>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Sunset at Piazzale Michelangelo')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Sunset at Piazzale Michelangelo</div>
+                <div class="option-desc">Best panoramic view of Florence — 20 min uphill walk, worth every step</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Dinner at Oltrarno (south side)')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Dinner in the Oltrarno neighborhood</div>
+                <div class="option-desc">South side of the Arno — less touristy, more local trattorias</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Gelato at Gelateria dei Neri')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Gelato crawl</div>
+                <div class="option-desc">Gelateria dei Neri is a local favorite near Santa Croce</div>
+              </div>
+            </label>
+          </div>
+
+          <a class="resource-link" href="https://www.nytimes.com/interactive/2023/10/05/travel/things-to-do-florence.html" target="_blank">📖 NYT Florence Guide</a>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="day-card" id="day2">
+        <div class="day-header" onclick="toggleDay('day2')">
+          <div class="day-num">2</div>
+          <div class="day-title-block">
+            <div class="day-title">The Uffizi & Beyond</div>
+            <div class="day-date">Sunday, July 19</div>
+          </div>
+          <span class="day-badge badge-full">Full Day</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-time">AM</span>
+              <div class="activity-content">
+                <div class="activity-name">Morning Coffee</div>
+                <div class="activity-note">A proper Italian espresso standing at the bar</div>
+                <div class="activity-tags"><span class="tag">ritual</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">10:00</span>
+              <div class="activity-content">
+                <div class="activity-name">Uffizi Gallery</div>
+                <div class="activity-note">0.4 miles from Il Duomo. Botticelli's Birth of Venus, Raphael, Caravaggio. Book tickets well in advance.</div>
+                <div class="activity-tags"><span class="tag must">must-see</span><span class="tag tip">book early — lines are brutal</span></div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="options-section">
+            <div class="options-title">Afternoon & Evening — Choose your pace</div>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Boboli Gardens after Uffizi')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Boboli Gardens (after Uffizi)</div>
+                <div class="option-desc">Adjacent to the Pitti Palace — a peaceful escape from the city heat</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Pitti Palace interior')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Pitti Palace (interior)</div>
+                <div class="option-desc">Combined ticket with Boboli. Raphael rooms are stunning.</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Mercato Centrale for lunch')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Mercato Centrale for lunch</div>
+                <div class="option-desc">Two-story food market — ground floor is a proper market, upstairs is food stalls</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Walking tour of Santa Croce')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Santa Croce Basilica</div>
+                <div class="option-desc">The "Temple of Italian Glories" — Michelangelo, Galileo, Machiavelli are all buried here</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Florence: Cooking class evening')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Evening cooking class</div>
+                <div class="option-desc">Many operators offer 3-hour pasta/wine experiences in the evenings</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card" id="day3">
+        <div class="day-header" onclick="toggleDay('day3')">
+          <div class="day-num">3</div>
+          <div class="day-title-block">
+            <div class="day-title">Florence → Venice</div>
+            <div class="day-date">Monday, July 20</div>
+          </div>
+          <span class="day-badge badge-travel">Travel Day</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-time">AM</span>
+              <div class="activity-content">
+                <div class="activity-name">Final morning in Florence</div>
+                <div class="activity-note">Grab espresso, soak in the last views of the Arno</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">~12–2</span>
+              <div class="activity-content">
+                <div class="activity-name">High-speed Trenitalia / Italo to Venice Santa Lucia</div>
+                <div class="activity-note">~2 hours. Book in advance for best prices.</div>
+                <div class="activity-tags"><span class="tag tip">Frecciarossa or Italo — book ahead</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">Afternoon</span>
+              <div class="activity-content">
+                <div class="activity-name">Arrive Venice · Check into Hotel</div>
+                <div class="activity-note">First glimpse of the canals as you walk out of Santa Lucia station — unforgettable</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">Evening</span>
+              <div class="activity-content">
+                <div class="activity-name">The Grand Canal · Gondola Ride</div>
+                <div class="activity-note">Official rate ~€80 for 35 min. Most romantic in the evening light.</div>
+                <div class="activity-tags"><span class="tag must">must-do</span><span class="tag tip">negotiate firmly</span></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================== VENICE ============================== -->
+  <section id="venice">
+    <div class="section-header">
+      <div class="section-num">II</div>
+      <div class="section-info">
+        <div class="section-city"><em>Venezia</em> · Venice</div>
+        <div class="section-meta">
+          <span class="meta-pill">July 20 – 22</span>
+          <span class="meta-pill">2 Nights</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="days-grid">
+
+      <!-- Day 4 -->
+      <div class="day-card" id="day4">
+        <div class="day-header" onclick="toggleDay('day4')">
+          <div class="day-num">4</div>
+          <div class="day-title-block">
+            <div class="day-title">St. Mark's & The Islands</div>
+            <div class="day-date">Tuesday, July 21 — Full Day Venice</div>
+          </div>
+          <span class="day-badge badge-full">Full Day</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-time">9:30</span>
+              <div class="activity-content">
+                <div class="activity-name">St. Mark's Basilica & Piazza San Marco</div>
+                <div class="activity-note">Go early — the crowds become oppressive by 11am. The basilica is free but book a time slot online.</div>
+                <div class="activity-tags"><span class="tag must">must-see</span><span class="tag tip">arrive before 9:30 if possible</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">~10:30</span>
+              <div class="activity-content">
+                <div class="activity-name">Rialto Bridge & Market</div>
+                <div class="activity-note">The market beneath the bridge is worth a wander; great for photos</div>
+                <div class="activity-tags"><span class="tag must">iconic</span></div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="options-section">
+            <div class="options-title">Afternoon Island Options — Pick one or both</div>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Venice: Murano Island glassblowing')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Murano Island — Glassblowing</div>
+                <div class="option-desc">World-renowned. Free to watch demonstrations in studios. Buy direct from the artisan. ~45 min by vaporetto.</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Venice: Burano Island colorful houses')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Burano Island — Colorful Houses</div>
+                <div class="option-desc">Impossibly photogenic. Known for lacework. ~1 hr by vaporetto from Venice. Combine with Murano on the same trip.</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Venice: Doge\'s Palace museum')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Doge's Palace (Palazzo Ducale)</div>
+                <div class="option-desc">Stunning Gothic architecture, the Bridge of Sighs. Best combined with a skip-the-line ticket.</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Venice: Getting lost on foot, no map')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Just... get lost</div>
+                <div class="option-desc">Put the phone away and wander. The best Venice moments happen off the tourist routes in the quieter sestieri.</div>
+              </div>
+            </label>
+          </div>
+
+          <a class="resource-link" href="https://www.nytimes.com/interactive/2024/12/12/travel/things-to-do-venice.html" target="_blank">📖 NYT Venice Guide 2024</a>
+          <br>
+          <a class="resource-link" href="https://www.nytimes.com/2023/08/02/travel/venice-tips-crowds.html" target="_blank">📖 NYT: Beating the Venice Crowds</a>
+          <br>
+          <a class="resource-link" href="https://www.ricksteves.com/europe/italy/venice-itinerary" target="_blank">📖 Rick Steves Venice Itinerary</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================== MONTEROSSO ============================== -->
+  <section id="cinque">
+    <div class="section-header">
+      <div class="section-num">III</div>
+      <div class="section-info">
+        <div class="section-city"><em>Cinque Terre</em> · Monterosso del Mare</div>
+        <div class="section-meta">
+          <span class="meta-pill">July 22 – 26</span>
+          <span class="meta-pill">4 Nights</span>
+          <span class="meta-pill">Beach Days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="days-grid">
+
+      <!-- Day 5 -->
+      <div class="day-card" id="day5">
+        <div class="day-header" onclick="toggleDay('day5')">
+          <div class="day-num">5</div>
+          <div class="day-title-block">
+            <div class="day-title">Arrive Monterosso del Mare</div>
+            <div class="day-date">Wednesday, July 22</div>
+          </div>
+          <span class="day-badge badge-travel">Arrival</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-time">AM</span>
+              <div class="activity-content">
+                <div class="activity-name">Train from Venice → La Spezia → Monterosso</div>
+                <div class="activity-note">The coastal approach into Monterosso is stunning</div>
+                <div class="activity-tags"><span class="tag tip">book train early — Cinque Terre in July fills up fast</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">PM</span>
+              <div class="activity-content">
+                <div class="activity-name">Settle in, hit the beach</div>
+                <div class="activity-note">Monterosso has the largest beach in Cinque Terre — lido chairs or free beach section</div>
+                <div class="activity-tags"><span class="tag">🏖 finally</span></div>
+              </div>
+            </li>
+          </ul>
+          <div class="options-section">
+            <div class="options-title">First Evening</div>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Monterosso: Aperol spritz on the beach')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Sunset Aperitivo on the seafront</div>
+                <div class="option-desc">Aperol spritz with a view of the Ligurian Sea</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Monterosso: Fresh pesto pasta dinner')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Pesto pasta dinner in the old town</div>
+                <div class="option-desc">Liguria is the birthplace of pesto — try trofie al pesto</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Days 6-7 -->
+      <div class="day-card" id="day67">
+        <div class="day-header" onclick="toggleDay('day67')">
+          <div class="day-num">6–7</div>
+          <div class="day-title-block">
+            <div class="day-title">Beach Days & Villages</div>
+            <div class="day-date">Thursday – Friday, July 23–24</div>
+          </div>
+          <span class="day-badge badge-beach">Beach</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <div class="options-section">
+            <div class="options-title">Activities to Mix & Match Over These Two Days</div>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Cinque Terre: Hike between villages')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Hike the Cinque Terre trail</div>
+                <div class="option-desc">The Via dell'Amore (Lover's Path) is most accessible. Full 5-village trail is 7+ miles. Buy a Cinque Terre Card.</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Cinque Terre: Vernazza village day trip')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Day trip to Vernazza</div>
+                <div class="option-desc">Many consider it the most beautiful of the 5 villages. 5 min by train from Monterosso.</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Cinque Terre: Riomaggiore evening')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Evening in Riomaggiore</div>
+                <div class="option-desc">The southernmost village — stunning harbor, great seafood, dramatic cliffs</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Cinque Terre: Kayaking the coastline')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Kayak or boat rental along the coast</div>
+                <div class="option-desc">See the villages from the water — magical perspective, rentals available in Monterosso</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Cinque Terre: Snorkeling at Punta Mesco')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Snorkeling at Punta Mesco</div>
+                <div class="option-desc">Clear Ligurian water, good visibility, accessible from Monterosso beach</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 8 - Portofino -->
+      <div class="day-card" id="day8">
+        <div class="day-header" onclick="toggleDay('day8')">
+          <div class="day-num">8</div>
+          <div class="day-title-block">
+            <div class="day-title">Day Trip — Portofino</div>
+            <div class="day-date">Saturday, July 25</div>
+          </div>
+          <span class="day-badge badge-half">Day Trip</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-time">AM</span>
+              <div class="activity-content">
+                <div class="activity-name">Train from Monterosso toward Portofino / Santa Margherita</div>
+                <div class="activity-note">~35 min. Take train to Santa Margherita Ligure, then bus or boat to Portofino.</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">All Day</span>
+              <div class="activity-content">
+                <div class="activity-name">Portofino village & harbor</div>
+                <div class="activity-note">One of Italy's most glamorous seaside villages. Expensive but worth a browse. Hike up to Castello Brown for views.</div>
+                <div class="activity-tags"><span class="tag must">iconic</span><span class="tag">bring camera</span></div>
+              </div>
+            </li>
+          </ul>
+          <div class="options-section">
+            <div class="options-title">Portofino Alternatives / Additions</div>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Day 8 alt: Stay in Cinque Terre instead')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Stay local — extra beach/relaxation day</div>
+                <div class="option-desc">Skip Portofino and use the day for a final slow morning at the beach + Vernazza lunch</div>
+              </div>
+            </label>
+            <label class="option-toggle">
+              <input type="checkbox" onchange="updateSummary(this, 'Day 8: Lerici castle boat tour')">
+              <div class="checkbox-custom">✓</div>
+              <div class="option-text">
+                <div class="option-name">Lerici Castle (other direction)</div>
+                <div class="option-desc">Quaint walled harbor town near La Spezia — far fewer tourists than Portofino</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 9 -->
+      <div class="day-card" id="day9">
+        <div class="day-header" onclick="toggleDay('day9')">
+          <div class="day-num">9</div>
+          <div class="day-title-block">
+            <div class="day-title">Monterosso → Back to Florence</div>
+            <div class="day-date">Sunday, July 26</div>
+          </div>
+          <span class="day-badge badge-travel">Travel</span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-body">
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-time">AM</span>
+              <div class="activity-content">
+                <div class="activity-name">Final morning in Monterosso</div>
+                <div class="activity-note">One last swim, one last espresso, one last pesto</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">3:42</span>
+              <div class="activity-content">
+                <div class="activity-name">Train: Monterosso → Florence</div>
+                <div class="activity-note">Arrive Florence 6:01 PM</div>
+                <div class="activity-tags"><span class="tag tip">confirmed train time</span></div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">Evening</span>
+              <div class="activity-content">
+                <div class="activity-name">Last night in Florence — near the airport/hotel</div>
+                <div class="activity-note">Easy dinner, early to bed — flight is at 1:20 PM tomorrow</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- NOTES SECTION -->
+  <section id="notes">
+    <div class="section-header">
+      <div class="section-num">IV</div>
+      <div class="section-info">
+        <div class="section-city">Tips & <em>Reminders</em></div>
+        <div class="section-meta">
+          <span class="meta-pill">Practical Notes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-card-title">Book In Advance</div>
+        <ul class="note-list">
+          <li>Galleria dell'Accademia (The David) — online tickets essential, sells out weeks ahead</li>
+          <li>Uffizi Gallery — absolutely must pre-book in summer; queues are 2–3 hours without tickets</li>
+          <li>St. Mark's Basilica Venice — free time slot booking at veneziaunica.it</li>
+          <li>High-speed trains (Frecciarossa/Italo) — book 2–4 weeks out for best prices</li>
+          <li>Hotels in Monterosso — limited rooms, fills fast for July</li>
+          <li>Cinque Terre Card — required for hiking trails, buy online</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <div class="note-card-title">Travel Tips</div>
+        <ul class="note-list">
+          <li>Arrive at major sights early (before 9am) to beat summer heat AND crowds</li>
+          <li>Venice: buy a multi-day vaporetto pass — much cheaper than single rides</li>
+          <li>Italy in July is hot — carry water, wear light layers, take afternoon siestas</li>
+          <li>Dress code for churches: covered shoulders and knees required everywhere</li>
+          <li>Cash still useful — many small trattorias and market vendors don't take cards</li>
+          <li>Download Trenitalia or Italo app for train tickets and real-time info</li>
+          <li>Monterosso has Old Town (hillside) and New Town (beach) — know which side your hotel is on</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <div class="note-card-title">Don't Miss</div>
+        <ul class="note-list">
+          <li>Ponte Vecchio — especially for the Ale & Sophia ring story 💍</li>
+          <li>A proper Florentine bistecca alla Fiorentina (T-bone steak)</li>
+          <li>Trofie al pesto in Liguria — Genoa pesto is the original</li>
+          <li>Cicchetti in Venice — local tapas-style snacks at bacaro bars</li>
+          <li>Limoncino (lemon liqueur) in Cinque Terre — made locally</li>
+          <li>The view from the Campanile bell tower in St. Mark's Square</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <div class="note-card-title">Resources</div>
+        <ul class="note-list">
+          <li><a class="resource-link" href="https://www.nytimes.com/interactive/2023/10/05/travel/things-to-do-florence.html" target="_blank">📖 NYT Florence Guide</a></li>
+          <li><a class="resource-link" href="https://www.nytimes.com/interactive/2024/12/12/travel/things-to-do-venice.html" target="_blank">📖 NYT Venice Guide (2024)</a></li>
+          <li><a class="resource-link" href="https://www.nytimes.com/2023/08/02/travel/venice-tips-crowds.html" target="_blank">📖 NYT: Beating Venice Crowds</a></li>
+          <li><a class="resource-link" href="https://www.ricksteves.com/europe/italy/venice-itinerary" target="_blank">📖 Rick Steves Venice</a></li>
+          <li><a class="resource-link" href="https://www.trenitalia.com" target="_blank">🚄 Trenitalia — Train Booking</a></li>
+          <li><a class="resource-link" href="https://www.cinqueterre.eu.com/en/cinque-terre-card" target="_blank">🏔 Cinque Terre Card</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SUMMARY BAR -->
+<div class="summary-bar hidden" id="summaryBar">
+  <span class="summary-count" id="summaryCount">0</span>
+  <span class="summary-label">Activities Planned</span>
+  <ul class="summary-items" id="summaryItems"></ul>
+</div>
+
+<footer class="footer">
+  Italia · Summer 2026 · July 17–27 · Buon viaggio! 🇮🇹
+</footer>
+
+<script>
+  // Day toggle
+  function toggleDay(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // Nav scrolling
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Summary tracker
+  const selected = new Set();
+
+  function updateSummary(checkbox, label) {
+    if (checkbox.checked) {
+      selected.add(label);
+    } else {
+      selected.delete(label);
+    }
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const bar = document.getElementById('summaryBar');
+    const count = document.getElementById('summaryCount');
+    const list = document.getElementById('summaryItems');
+
+    if (selected.size === 0) {
+      bar.classList.add('hidden');
+      return;
+    }
+
+    bar.classList.remove('hidden');
+    count.textContent = selected.size;
+    list.innerHTML = '';
+    [...selected].slice(-4).forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  }
+
+  // Nav highlight on scroll
+  const sections = ['florence', 'venice', 'cinque', 'logistics', 'notes'];
+  const navBtns = document.querySelectorAll('.nav-btn');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navBtns.forEach(btn => btn.classList.remove('active'));
+        const id = entry.target.id;
+        navBtns.forEach(btn => {
+          if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(id)) {
+            btn.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-100px 0px -50% 0px' });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
